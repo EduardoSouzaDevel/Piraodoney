@@ -20,7 +20,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 html,body{overflow-x:clip}
-body{background:var(--bg);color:var(--ink);font-family:Archivo,system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font-family:Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
@@ -142,6 +142,62 @@ section{max-width:1280px;margin:0 auto;padding:clamp(56px,9vw,110px) clamp(18px,
 .wa-strip h3{font-family:Anton;font-weight:400;text-transform:uppercase;font-size:1.35rem;letter-spacing:.03em}
 .wa-strip p{color:#bfe8cd;font-size:.92rem;line-height:1.5;margin-top:4px;max-width:520px}
 @media(max-width:640px){.wa-strip .btn{width:100%}}
+
+/* Montador de pizza */
+.builder{grid-column:1/-1;display:flex;flex-direction:column;gap:34px;padding-bottom:104px}
+.b-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.b-num{width:42px;height:42px;flex:none;border-radius:50%;background:linear-gradient(135deg,var(--yellow2),var(--yellow));color:#241503;
+  font-family:Anton;font-size:1.25rem;display:grid;place-items:center;box-shadow:0 8px 22px rgba(255,180,0,.3)}
+.b-head h3{font-family:Anton;font-weight:400;text-transform:uppercase;letter-spacing:.03em;font-size:clamp(1.35rem,3.4vw,1.8rem);line-height:1.05}
+.b-head p{color:var(--muted);font-size:.92rem;line-height:1.5;margin-top:3px}
+.counter{margin-left:auto;display:flex;align-items:center;gap:12px;border:1px solid var(--glassline);background:var(--glass);
+  backdrop-filter:blur(12px);border-radius:999px;padding:10px 18px;font-weight:800;font-size:.9rem;white-space:nowrap}
+.counter b{color:var(--yellow);font-family:Anton;font-weight:400;font-size:1.05rem;letter-spacing:.03em}
+.dots{display:flex;gap:5px}
+.dots i{width:24px;height:6px;border-radius:99px;background:rgba(255,205,60,.22);transition:background .3s}
+.dots i.on{background:var(--yellow)}
+.size-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.size-card{text-align:left;position:relative;background:linear-gradient(165deg,#271a0c,#1a1108 70%);border:1.5px solid var(--line);
+  border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:2px;
+  transition:transform .35s cubic-bezier(.22,1,.36,1),border-color .35s,background .35s,box-shadow .35s}
+.size-card:hover{transform:translateY(-4px);border-color:rgba(255,198,26,.5)}
+.size-card.on{border-color:var(--yellow);background:linear-gradient(165deg,rgba(255,198,26,.17),#1e1308 75%);box-shadow:0 20px 44px rgba(0,0,0,.5),0 0 0 1px var(--yellow)}
+.sc-check,.f-check{position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:50%;border:1.5px solid rgba(255,205,60,.4);
+  display:grid;place-items:center;font-weight:800;color:transparent;transition:all .25s}
+.size-card.on .sc-check,.flavor.on .f-check{background:var(--yellow);border-color:var(--yellow);color:#241503}
+.sc-name{font-family:Anton;text-transform:uppercase;letter-spacing:.04em;font-size:1.5rem;line-height:1}
+.sc-slices{font-size:1rem;color:var(--muted);font-weight:600;margin-top:6px}
+.sc-slices b{font-family:Anton;font-weight:400;font-size:2.6rem;color:var(--ink);line-height:1;margin-right:4px}
+.size-card.on .sc-slices b{color:var(--yellow)}
+.sc-meta{color:var(--muted);font-size:.9rem;font-weight:600}
+.sc-price{font-family:Anton;font-size:1.9rem;color:var(--yellow);margin-top:12px;line-height:1}
+.flavor-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:14px}
+.flavor{text-align:left;position:relative;background:linear-gradient(165deg,#271a0c,#1a1108 70%);border:1.5px solid var(--line);
+  border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:5px;min-height:112px;
+  transition:transform .3s cubic-bezier(.22,1,.36,1),border-color .3s,background .3s,opacity .3s}
+.flavor:not(:disabled):hover{transform:translateY(-3px);border-color:rgba(255,198,26,.55)}
+.flavor.on{border-color:var(--yellow);background:linear-gradient(165deg,rgba(255,198,26,.16),#1e1308 78%);box-shadow:0 14px 32px rgba(0,0,0,.45)}
+.flavor:disabled{opacity:.36;cursor:not-allowed}
+.flavor .f-tag{font-size:.64rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow)}
+.flavor h4{font-family:Anton;font-weight:400;text-transform:uppercase;letter-spacing:.03em;font-size:1.18rem;line-height:1.08;padding-right:42px}
+.flavor p{color:var(--muted);font-size:.88rem;line-height:1.5}
+.b-summary{position:sticky;bottom:calc(100px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:45;
+  display:flex;gap:16px;align-items:center;justify-content:space-between;
+  background:rgba(30,19,9,.9);backdrop-filter:blur(16px) saturate(1.4);border:1px solid var(--glassline);
+  border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow)}
+.bs-txt{min-width:0}
+.bs-txt b{display:block;font-size:1rem;line-height:1.3}
+.bs-txt span{color:var(--muted);font-size:.88rem;line-height:1.45;display:block;margin-top:2px}
+.bs-txt span b{display:inline;color:var(--yellow2);font-size:.88rem}
+.b-summary .add{width:auto;flex:none;padding:16px 26px}
+.add:disabled{opacity:.42;cursor:not-allowed;box-shadow:none;transform:none!important}
+.line-item .inf span{display:block;line-height:1.45}
+@media(max-width:640px){
+  .size-cards{gap:12px}.size-card{padding:18px 16px}.sc-name{font-size:1.2rem}.sc-slices b{font-size:2rem}.sc-price{font-size:1.5rem}
+  .counter{margin-left:0}
+  .b-summary{flex-direction:column;align-items:stretch;bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .b-summary .add{width:100%}
+}
 
 .split{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,5vw,64px);align-items:center}
 @media(max-width:860px){.split{grid-template-columns:1fr}}
@@ -295,7 +351,7 @@ footer.main{margin-top:clamp(70px,10vw,120px);border-top:1px solid var(--line);b
     <span class="sec-num">01</span>
     <div>
       <h2>O <em>cardápio</em></h2>
-      <p class="sec-lead">Escolha o tamanho, toque em adicionar e monte sua sacola. No final, o pedido vai prontinho pro nosso WhatsApp — sem cadastro, sem complicação.</p>
+      <p class="sec-lead">Pizza aqui é por tamanho, não por sabor: Média de 8 fatias (até 2 sabores) por R$ 30 e Família de 12 fatias (até 3 sabores) por R$ 50. Monte a sua, adicione à sacola e o pedido vai prontinho pro nosso WhatsApp.</p>
     </div>
   </div>
   <div class="tabs reveal" role="tablist" aria-label="Categorias do cardápio">
@@ -303,9 +359,9 @@ footer.main{margin-top:clamp(70px,10vw,120px);border-top:1px solid var(--line);b
     <button class="tab" data-cat="burgers" role="tab">Hambúrgueres</button>
     <button class="tab" data-cat="lanches" role="tab">Pastel, Coxinha &amp; Batata</button>
   </div>
-  <div class="order-hint reveal"><span><b>1.</b> Escolha o item</span><span><b>2.</b> Toque em “Adicionar”</span><span><b>3.</b> Finalize na sacola — o pedido abre direto no nosso WhatsApp</span></div>
+  <div class="order-hint reveal"><span><b>1.</b> Monte sua pizza ou escolha o item</span><span><b>2.</b> Adicione à sacola</span><span><b>3.</b> Finalize na sacola — o pedido abre direto no nosso WhatsApp</span></div>
   <div class="grid" id="menuGrid"></div>
-  <p class="note">Pizza média (8 fatias) até 2 sabores · Família (12 fatias) até 3 sabores — escreva os sabores na observação da sacola.</p>
+  <p class="note">O preço da pizza é pelo tamanho, não pelo sabor: Média (8 fatias, até 2 sabores) R$ 30 · Família (12 fatias, até 3 sabores) R$ 50. Dá pra montar mais de uma pizza na mesma sacola.</p>
   <div class="wa-strip reveal">
     <div><h3 id="waCatTitle">Prefere pedir direto?</h3><p>Sem montar sacola: toque no botão e fale com a gente no WhatsApp <b>(71) 99903-2507</b>. A gente anota seu pedido na conversa.</p></div>
     <a class="btn btn-wa" id="waCatBtn" href="https://wa.me/5571999032507?text=Ol%C3%A1!%20Quero%20pedir%20uma%20pizza" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg> Pedir pelo WhatsApp</a>
@@ -347,7 +403,7 @@ footer.main{margin-top:clamp(70px,10vw,120px);border-top:1px solid var(--line);b
     </div>
   </div>
   <div class="steps">
-    <div class="step reveal"><div class="big">1</div><h3>Monte a sacola</h3><p>Escolha pizzas, hambúrgueres, pastel, coxinha e batata frita no cardápio aqui da página.</p></div>
+    <div class="step reveal"><div class="big">1</div><h3>Monte a sacola</h3><p>Monte sua pizza pelo tamanho e pelos sabores, e some hambúrguer, pastel, coxinha e batata frita do cardápio.</p></div>
     <div class="step reveal"><div class="big">2</div><h3>Envie pelo WhatsApp</h3><p>A sacola monta a mensagem completa — itens, quantidades e total — e abre direto na conversa com a pizzaria.</p></div>
     <div class="step reveal"><div class="big">3</div><h3>Receba quentinha</h3><p>Confirmamos o pedido, o endereço e a forma de pagamento. Aí é só esperar o motoboy ou retirar no balcão.</p></div>
   </div>
@@ -413,7 +469,7 @@ footer.main{margin-top:clamp(70px,10vw,120px);border-top:1px solid var(--line);b
         <option>Pix</option><option>Cartão na entrega</option><option>Dinheiro (preciso de troco)</option><option>Dinheiro (sem troco)</option>
       </select>
     </div>
-    <div class="field"><label for="fObs">Observações</label><textarea id="fObs" rows="2" placeholder="Ex.: pizza família metade calabresa, metade frango catupiry; sem cebola…"></textarea></div>
+    <div class="field"><label for="fObs">Observações</label><textarea id="fObs" rows="2" placeholder="Ex.: sem cebola, bem assada, tirar a azeitona…"></textarea></div>
   </div>
   <footer>
     <div class="total-row"><span>Total do pedido</span><strong id="drawerTotal">R$ 0,00</strong></div>
@@ -480,12 +536,162 @@ var WA_CAT = {
   burgers: ["Prefere pedir o hambúrguer direto?", "Olá! Quero pedir um hambúrguer"],
   lanches: ["Prefere pedir o lanche direto?", "Olá! Quero pedir um lanche (pastel, coxinha ou batata frita)"]
 };
+/* ---- Montador de pizza: preço pelo tamanho, sabores com limite ---- */
+var PIZZA_SIZES = {
+  media:   {label:"Média",   slices:8,  max:2, price:30},
+  familia: {label:"Família", slices:12, max:3, price:50}
+};
+var pizzaSizeKey = "media";
+var pizzaFlavors = [];
+var pizzaJustAdded = false;
+
+function joinFlavors(list){
+  if(list.length === 1) return list[0];
+  return list.slice(0,-1).join(", ") + " e " + list[list.length-1];
+}
+
+function renderPizzaBuilder(){
+  grid.innerHTML =
+  '<div class="builder reveal">' +
+    '<div>' +
+      '<div class="b-head"><span class="b-num">1</span><div><h3>Escolha o tamanho</h3>' +
+      '<p>O preço é pelo tamanho — o sabor não muda o valor.</p></div></div>' +
+      '<div class="size-cards">' +
+        Object.keys(PIZZA_SIZES).map(function(k){
+          var s = PIZZA_SIZES[k];
+          return '<button class="size-card" data-pizza-size="'+k+'" aria-pressed="false">' +
+            '<span class="sc-check">✓</span>' +
+            '<span class="sc-name">'+s.label+'</span>' +
+            '<span class="sc-slices"><b>'+s.slices+'</b> fatias</span>' +
+            '<span class="sc-meta">Até '+s.max+' sabores na mesma pizza</span>' +
+            '<span class="sc-price">'+money(s.price)+'</span></button>';
+        }).join("") +
+      '</div>' +
+    '</div>' +
+    '<div>' +
+      '<div class="b-head"><span class="b-num">2</span><div><h3>Escolha os sabores</h3>' +
+      '<p id="flavorHint"></p></div>' +
+      '<div class="counter" aria-live="polite"><span id="flavorCounter"></span><span class="dots" id="flavorDots"></span></div></div>' +
+      '<div class="flavor-grid">' +
+        MENU.pizzas.map(function(f){
+          return '<button class="flavor" data-flavor="'+f.n+'" aria-pressed="false">' +
+            '<span class="f-check"></span>' +
+            (f.tag ? '<span class="f-tag">'+f.tag+'</span>' : "") +
+            '<h4>'+f.n+'</h4><p>'+f.d+'</p></button>';
+        }).join("") +
+      '</div>' +
+    '</div>' +
+    '<div class="b-summary">' +
+      '<div class="bs-txt"><b id="pizzaSummaryTitle"></b><span id="pizzaSummarySub"></span></div>' +
+      '<button class="add" id="addPizza"></button>' +
+    '</div>' +
+  '</div>';
+
+  grid.querySelectorAll("[data-pizza-size]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var k = b.dataset.pizzaSize;
+      if(k === pizzaSizeKey) return;
+      pizzaSizeKey = k;
+      pizzaJustAdded = false;
+      var max = PIZZA_SIZES[k].max;
+      if(pizzaFlavors.length > max){
+        pizzaFlavors = pizzaFlavors.slice(0, max);
+        toast("Na "+PIZZA_SIZES[k].label+" vão até "+max+" sabores — mantive os "+max+" primeiros.");
+      }
+      updatePizzaBuilder();
+    });
+  });
+  grid.querySelectorAll("[data-flavor]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var name = b.dataset.flavor;
+      var i = pizzaFlavors.indexOf(name);
+      pizzaJustAdded = false;
+      if(i >= 0){
+        pizzaFlavors.splice(i, 1);
+      } else {
+        var s = PIZZA_SIZES[pizzaSizeKey];
+        if(pizzaFlavors.length >= s.max){
+          toast("A "+s.label+" leva até "+s.max+" sabores. Tire um pra trocar.");
+          return;
+        }
+        pizzaFlavors.push(name);
+      }
+      updatePizzaBuilder();
+    });
+  });
+  document.getElementById("addPizza").addEventListener("click", function(){
+    if(pizzaFlavors.length === 0) return;
+    var s = PIZZA_SIZES[pizzaSizeKey];
+    var flavors = pizzaFlavors.slice();
+    var key = "Pizza|" + pizzaSizeKey + "|" + flavors.join("+");
+    if(!cart[key]) cart[key] = {
+      name: "Pizza " + s.label,
+      size: s.slices + " fatias",
+      detail: "Sabores: " + joinFlavors(flavors),
+      flavors: flavors,
+      slices: s.slices,
+      price: s.price,
+      qty: 0
+    };
+    cart[key].qty++;
+    updateBag(true);
+    toast("Pizza "+s.label+" ("+flavors.join(" + ")+") entrou na sacola 🍕");
+    pizzaFlavors = [];
+    pizzaJustAdded = true;
+    updatePizzaBuilder();
+  });
+  updatePizzaBuilder();
+}
+
+function updatePizzaBuilder(){
+  var s = PIZZA_SIZES[pizzaSizeKey];
+  grid.querySelectorAll("[data-pizza-size]").forEach(function(b){
+    var on = b.dataset.pizzaSize === pizzaSizeKey;
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  var full = pizzaFlavors.length >= s.max;
+  grid.querySelectorAll("[data-flavor]").forEach(function(b){
+    var i = pizzaFlavors.indexOf(b.dataset.flavor);
+    var on = i >= 0;
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    b.disabled = full && !on;
+    b.querySelector(".f-check").textContent = on ? String(i+1) : "";
+  });
+  document.getElementById("flavorHint").textContent =
+    "Na "+s.label+" você pode misturar até "+s.max+" sabores — ou pedir um sabor só, se preferir.";
+  document.getElementById("flavorCounter").innerHTML =
+    "<b>"+pizzaFlavors.length+" de "+s.max+"</b> sabores";
+  var dots = "";
+  for(var i=0;i<s.max;i++) dots += '<i class="'+(i<pizzaFlavors.length?"on":"")+'"></i>';
+  document.getElementById("flavorDots").innerHTML = dots;
+
+  var title = document.getElementById("pizzaSummaryTitle");
+  var sub = document.getElementById("pizzaSummarySub");
+  var addBtn = document.getElementById("addPizza");
+  title.textContent = "Pizza "+s.label+" · "+s.slices+" fatias · "+money(s.price);
+  if(pizzaFlavors.length === 0){
+    sub.innerHTML = pizzaJustAdded
+      ? "Pizza na sacola ✓ Quer outra? Escolha os sabores da próxima."
+      : "Escolha pelo menos <b>1 sabor</b> pra adicionar à sacola.";
+    addBtn.disabled = true;
+    addBtn.textContent = "Escolha um sabor";
+  } else {
+    sub.innerHTML = "Sabores: <b>"+pizzaFlavors.join(" + ")+"</b>" +
+      (full ? " — limite de "+s.max+" sabores atingido." : " — ainda cabe mais "+(s.max-pizzaFlavors.length)+".");
+    addBtn.disabled = false;
+    addBtn.textContent = "+ Adicionar pizza · "+money(s.price);
+  }
+}
+
 function renderMenu(cat){
   var wc = WA_CAT[cat];
   if(wc){
     document.getElementById("waCatTitle").textContent = wc[0];
     document.getElementById("waCatBtn").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(wc[1]);
   }
+  if(cat === "pizzas"){ renderPizzaBuilder(); observeReveals(); return; }
   grid.innerHTML = "";
   MENU[cat].forEach(function(item, i){
     var card = document.createElement("article");
@@ -569,7 +775,11 @@ function updateBag(pulse){
     cartList().forEach(function(x){
       var row = document.createElement("div");
       row.className = "line-item";
-      row.innerHTML = '<div class="inf"><b>'+x.it.name+'</b><span>'+(x.it.size?x.it.size+" · ":"")+money(x.it.price)+' cada</span></div>' +
+      var title = x.it.flavors ? x.it.name+" · "+x.it.size : x.it.name;
+      var sub = x.it.detail
+        ? x.it.detail+"<br>"+money(x.it.price)+" cada"
+        : (x.it.size?x.it.size+" · ":"")+money(x.it.price)+" cada";
+      row.innerHTML = '<div class="inf"><b>'+title+'</b><span>'+sub+'</span></div>' +
         '<div class="qty"><button aria-label="Diminuir">−</button><b>'+x.it.qty+'</b><button aria-label="Aumentar">+</button></div>' +
         '<span class="lp">'+money(x.it.price*x.it.qty)+'</span>';
       var btns = row.querySelectorAll(".qty button");
@@ -602,7 +812,12 @@ document.querySelectorAll("#segMode button").forEach(function(b){
 document.getElementById("sendWa").addEventListener("click", function(){
   var lines = ["Olá, Pirão do Ney! Quero fazer um pedido 🍕", ""];
   cartList().forEach(function(x){
-    lines.push("• " + x.it.qty + "x " + x.it.name + (x.it.size ? " ("+x.it.size+")" : "") + " — " + money(x.it.price*x.it.qty));
+    if(x.it.flavors){
+      lines.push("• " + x.it.qty + "x " + x.it.name + " — " + x.it.slices + " fatias — " + money(x.it.price*x.it.qty));
+      lines.push("   Sabores: " + joinFlavors(x.it.flavors));
+    } else {
+      lines.push("• " + x.it.qty + "x " + x.it.name + (x.it.size ? " ("+x.it.size+")" : "") + " — " + money(x.it.price*x.it.qty));
+    }
   });
   lines.push("", "Total: " + money(cartTotal()));
   lines.push("Entrega: " + mode);
